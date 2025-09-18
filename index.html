@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitación - 12 años del Club de Fans de Romeo Santos</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Century Gothic', 'Segoe UI', sans-serif;
+      scroll-behavior: smooth;
+      background: #000;
+      color: #f8f5e1;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Fondo animado con destellos */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image: radial-gradient(#ffd70066 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: sparkle 3s infinite alternate;
+      z-index: -2;
+    }
+
+    @keyframes sparkle {
+      from { opacity: 0.4; transform: scale(1); }
+      to { opacity: 0.9; transform: scale(1.05); }
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      opacity: 0;
+      transform: translateY(50px) scale(0.98);
+      transition: all 1s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      color: #ffd700;
+      background: linear-gradient(90deg, #ffd700, #fff8e1, #ffd700);
+      background-size: 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 3s linear infinite;
+    }
+
+    @keyframes shine {
+      0% { background-position: 200% center; }
+      100% { background-position: 0% center; }
+    }
+
+    p {
+      font-size: 1.3rem;
+      max-width: 650px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Hero con video */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: #f8f5e1;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      filter: brightness(0.6);
+    }
+
+    /* Botón de sonido ultra glam */
+    .sound-btn {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(145deg, #ffd700, #d4af37);
+      color: #000;
+      border: none;
+      border-radius: 50%;
+      width: 65px;
+      height: 65px;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .sound-btn:hover {
+      transform: scale(1.15) rotate(8deg);
+      box-shadow: 0 0 25px rgba(255, 215, 0, 1);
+    }
+
+    .sound-btn.active {
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 15px rgba(255, 215, 0, 0.8); }
+      50% { box-shadow: 0 0 35px rgba(255, 215, 0, 1); }
+      100% { box-shadow: 0 0 15px rgba(255, 215, 0, 0.8); }
+    }
+
+    /* Secciones con separadores dorados */
+    section:not(:first-child)::before {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 4px;
+      margin: 0 auto 25px;
+      background: linear-gradient(90deg, transparent, #ffd700, transparent);
+    }
+
+    /* Botones de enlaces */
+    a.btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: linear-gradient(90deg, #ffd700, #fff8e1);
+      color: #000;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: bold;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    a.btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.9);
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <video id="videoPortada" autoplay muted loop playsinline>
+      <source src="videos/portada.mp4" type="video/mp4">
+      Tu navegador no soporta video en HTML5.
+    </video>
+    <h1>🎉 ¡12 Años del Club de Fans de Romeo Santos! 🎉</h1>
+    <p>Ven a celebrar con nosotros una noche llena de bachata, música y recuerdos.</p>
+    <button class="sound-btn" id="toggleSound">🔇</button>
+  </section>
+
+  <section class="details">
+    <h1>📅 Detalles del Evento</h1>
+    <p><b>Fecha:</b> 4 de octubre de 2025<br>
+       <b>Hora:</b> 5:30 PM<br>
+       <b>Lugar:</b> Jirón Hermilio Valdizan 121, Jesús Maria<br>
+       Sala de Adultos (piso 27)
+    </p>
+  </section>
+
+  <section class="location">
+    <h1>📍 Cómo Llegar</h1>
+    <p>Haz clic en el botón para abrir la ubicación en Google Maps:</p>
+    <a class="btn" href="https://maps.app.goo.gl/GV8QXJPZT7aeWWBa9" target="_blank">Ver Ubicación</a>
+  </section>
+
+  <section class="dresscode">
+    <h1>👗 Dress Code</h1>
+    <p><b>Elegancia Bachatera</b><br>Ven con tu mejor outfit inspirado en el rey de la bachata 💃🕺</p>
+  </section>
+
+  <section class="confirm">
+    <h1>✅ Confirma tu Asistencia</h1>
+    <p>Confirma antes del 1 de octubre para asegurar tu lugar.</p>
+    <a class="btn" href="https://wa.me/5215512345678" target="_blank">Confirmar por WhatsApp</a>
+  </section>
+
+  <script>
+    const sections = document.querySelectorAll("section");
+    const showOnScroll = () => {
+      const triggerBottom = window.innerHeight * 0.85;
+      sections.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+        if (sectionTop < triggerBottom) {
+          section.classList.add("visible");
+        }
+      });
+    };
+    window.addEventListener("scroll", showOnScroll);
+    showOnScroll();
+
+    const video = document.getElementById("videoPortada");
+    const toggleSound = document.getElementById("toggleSound");
+
+    toggleSound.addEventListener("click", () => {
+      video.muted = !video.muted;
+      toggleSound.textContent = video.muted ? "🔇" : "🔊";
+      toggleSound.classList.toggle("active", !video.muted);
+    });
+  </script>
+
+</body>
+</html>
